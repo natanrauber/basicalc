@@ -58,7 +58,9 @@ class _HomePageState extends State<HomePage> {
             double i = double.parse(result) * (-1);
             equation = i.toString();
           }
-          if (double.parse(equation) == double.parse(equation.substring(0, equation.length - 2))) {
+          if (equation.length > 2 &&
+              double.parse(equation) ==
+                  double.parse(equation.substring(0, equation.length - 2))) {
             equation = equation.substring(0, equation.length - 2);
           }
         } else if (text == 'x²') {
@@ -208,3 +210,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+

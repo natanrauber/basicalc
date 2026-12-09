@@ -53,6 +53,8 @@ class _HomePageState extends State<HomePage> {
             equation = equation.substring(0, equation.length - 1);
           else
             equation = '0';
+        } else if ((text == '+−' || text == 'x²') && result == 'Error') {
+          // Ignore ± / x² after an Error: there is no valid result to negate or square.
         } else if (text == '+−') {
           if (equation != '0') {
             double i = double.parse(result) * (-1);
@@ -208,3 +210,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+

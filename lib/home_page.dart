@@ -46,7 +46,22 @@ class _HomePageState extends State<HomePage> {
       if (text == 'c') {
         equation = result = '0';
       } else {
-        if (text == '=') {
+        if (result == 'Error') {
+          // The previous calculation failed, so the display may hold the
+          // literal "Error" text. Start a fresh expression instead of
+          // appending to it; keys with nothing to operate on just clear it.
+          equation = '0';
+          result = '0';
+          if (text == '=' || text == '<' || text == '+−' || text == 'x²') {
+            // Nothing to do: the error is cleared above.
+          } else if (text == '.') {
+            equation = '0.';
+          } else if (operators.containsKey(text)) {
+            equation = '0$text';
+          } else {
+            equation = text;
+          }
+        } else if (text == '=') {
           equation = result;
         } else if (text == '<') {
           if (equation.length > 1)

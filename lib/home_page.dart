@@ -33,9 +33,18 @@ class _HomePageState extends State<HomePage> {
 
       res = double.parse(exp.evaluate(EvaluationType.REAL, ContextModel()).toString());
 
-      result = double.parse(res.toString()) == int.parse(res.toStringAsFixed(0))
-          ? res.toStringAsFixed(0)
-          : res.toStringAsFixed(4);
+      if (!res.isFinite) {
+        // e.g. division by zero: keep the previous "Error" behaviour.
+        result = 'Error';
+      } else if (res.abs() >= 1e21) {
+        // Too large for int.parse/toStringAsFixed(0); Dart prints these in
+        // scientific notation, e.g. 1e+22.
+        result = res.toString();
+      } else if (res == res.truncateToDouble()) {
+        result = res.toStringAsFixed(0);
+      } else {
+        result = res.toStringAsFixed(4);
+      }
     } catch (e) {
       result = 'Error';
     }

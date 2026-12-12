@@ -108,9 +108,13 @@ class _HomePageState extends State<HomePage> {
       width: MediaQuery.of(context).size.width * 0.2,
       height: MediaQuery.of(context).size.width * 0.2,
       margin: EdgeInsets.all(MediaQuery.of(context).size.width * 0.02),
-      child: FlatButton(
-        color: color,
-        shape: CircleBorder(),
+      child: TextButton(
+        style: TextButton.styleFrom(
+          backgroundColor: color,
+          shape: const CircleBorder(),
+          padding: EdgeInsets.zero,
+        ),
+        onPressed: () => buttonPressed(text),
         child: Text(
           text,
           style: TextStyle(
@@ -119,7 +123,6 @@ class _HomePageState extends State<HomePage> {
             fontWeight: FontWeight.normal,
           ),
         ),
-        onPressed: () => buttonPressed(text),
       ),
     );
   }
